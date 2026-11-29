@@ -1183,7 +1183,7 @@ const SZENEN = {
 };
 
 // VORSCHAU: bis einschließlich 29.11.2026 zeigt die Seite ohne #-Zusatz einen zufälligen Dezembertag.
-const VORSCHAU_BIS = new Date(2026,10,30);
+const VORSCHAU_BIS = new Date(2026,0,1);   // Vorschau beendet
 const VORSCHAU_FEST = null;   // ← zum Testen fester Tag; null = zufälliger Tag
 const vorschauTag = (!hash && now < VORSCHAU_BIS) ? (VORSCHAU_FEST || (a=>a[Math.floor(Math.random()*a.length)])([...Array(24)].map((_,i)=>i+1))) : null;
 const dezTest = vorschauTag ? [null,String(vorschauTag)] : hash.match(/^dez-?(\d{1,2})$/);
@@ -1998,6 +1998,13 @@ async function kampf(){
 }
 (async()=>{ for(let i=0;i<50 && (W()<120||H()<200);i++) await new Promise(r=>setTimeout(r,100));
   updateSize(); x=-size*1.6; y=groundY();
+  if(!location.hash && new Date() < new Date(2026,11,1)){
+    // Vor dem 1. Dezember: nur Sonni, ganz verschlafen. Mini Bea bleibt geheim 🤫
+    bea.style.display='none'; zs('o-schlaf');
+    await hop((W()+mitte())/2,H()*.08,700); await hop(mitte(),H()*.08,700);
+    say('<big>Psst … 😴</big>Ab dem 1. Dezember wird es hier lustig ☀️',0); await sleep(4200);
+    bubble.classList.remove('show'); untergehen(); return;
+  }
   if(SZ){
     SZ_AKTIV=true; beaModus='frei'; actor.style.transformOrigin='50% 100%';
     try{ await SZ.lauf(); }catch(e){ console.error(e); SZ_AKTIV=false; beaModus='folgen'; planeUntergang(3000); }
