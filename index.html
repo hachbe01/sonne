@@ -652,11 +652,24 @@ async function gruss(){
   const d=dezTag||new Date().getDate();
   await S(d%4===2 ? `<big>Salami Aluminium, ${spitzname()} ☀️</big>` : `<big>Guten Morgen, ${spitzname()} ☀️</big>`);
 }
-async function szeneEnde(){
-  still(); await sleep(400);
-  SZ_AKTIV=false; sprecher='sonne';
+const UEBERGANG=['So, genug Chaos für heute 😌','Okay, das räumen wir später auf 😅','Das bleibt unter uns, okay? 🤫','Morgen machen wir weniger Quatsch … vielleicht 😇','Puh, was für ein Morgen 😮‍💨','Ich glaub, wir brauchen erst mal Kaffee ☕'];
+const ABSCHIED=['Hab einen schönen Tag, Salmi 💛','Bis morgen, Salmönchen 💛','Wir haben dich lieb 💛','Hab einen tollen Tag 💛','Bis morgen 👋💛'];
+async function szeneEnde(ue,ab){
+  still(); await sleep(1000);
+  LEB_AUS=true;
+  // kurzer Moment: beide hüpfen kichernd und schauen zu Salmi
+  beaFlip=1; setBea();
+  for(let i=0;i<2;i++){ await Promise.all([hop(x,H()*.045,360), beaTo(beaX,H()*.045,360)]); }
+  funken((sunMx()+beaMx())/2,Math.min(y-size,beaY-beaH)-10,5,['💛','✨'],.8);
+  await sleep(500);
+  const d=dezTag||1;
+  await S(ue||UEBERGANG[d%UEBERGANG.length]);
+  beaWinkt(6000);
+  await B(ab||ABSCHIED[d%ABSCHIED.length]);
+  still(); await sleep(500);
+  LEB_AUS=false; SZ_AKTIV=false; sprecher='sonne'; szeneVorbei=true;
   setTimeout(()=>tap.classList.add('show'),800);
-  planeUntergang(2200);
+  planeUntergang(200);
 }
 
 /* ----------------------- Die 24 Abenteuer ----------------------- */
@@ -686,7 +699,10 @@ const SZENEN = {
     await S('Ist das unser Frühstück? 😋');
     await B('Nein ey, das ist für Salmi');
     await S('Boah hier ist echt alles für Salmi 😤');
-    await szeneEnde();
+    await B('Ja, weil wir ihn lieb haben 💛');
+    await S('Okay … das stimmt 🥹');
+    weg(k,600);
+    await szeneEnde('Dann bis morgen früh, Salmi ☀️','Ab jetzt kommen wir jeden Tag 💛');
  }},
  2:{ort:'draussen', kulisse:['wald'], ohneSchneemann:true, bea:'hut', sonne:['schal'], async lauf(){
     const sm=Prop('sm','schneemann',size*.8,size*1.1,M(),groundY()+4,3);
@@ -1910,18 +1926,18 @@ async function beaAuftritt(){
   }
   beaModus='folgen';
 }
-let untergegangen=false, untergangTimer;
+let untergegangen=false, untergangTimer, szeneVorbei=false;
 function planeUntergang(ms){ clearTimeout(untergangTimer); untergangTimer=setTimeout(untergehen,ms); }
 async function untergehen(){
   if(hopping){ return planeUntergang(800); }
   untergegangen=true; tap.classList.remove('show');
-  say(pick([`Bis morgen, ${typeof spitzname==='function'?spitzname().replace(' 🕺',''):'Salmi'} 💛`,'Hab einen wunderschönen Tag ☀️','Wir sehen uns morgen 👋💛','Hab dich lieb, bis morgen 💛']),2200); beaWinkt(4500);
-  await sleep(2300);
+  if(!szeneVorbei) say(pick([`Bis morgen, ${typeof spitzname==='function'?spitzname().replace(' 🕺',''):'Salmi'} 💛`,'Hab einen wunderschönen Tag ☀️','Wir sehen uns morgen 👋💛','Hab dich lieb, bis morgen 💛']),2200); beaWinkt(4500);
+  if(!szeneVorbei) await sleep(2300);
   if(!SZ) await hop(mitte(),H()*.12,520);
   actor.style.zIndex='0'; bea.style.zIndex='0'; document.getElementById('scene').style.zIndex='3';
   const rbd=document.getElementById('raumboden'); if(rbd) rbd.style.zIndex='3';
   document.getElementById('dusk').style.opacity='1';
-  const y0=y,by0=beaY,t0=performance.now(),dur=2600;
+  const y0=y,by0=beaY,t0=performance.now(),dur=3400;
   await new Promise(res=>{(function step(now){
     const t=Math.min(1,(now-t0)/dur), e=t*t;
     y=y0+(H()*.32+size)*e; rot=Math.sin(t*12)*4; place();
