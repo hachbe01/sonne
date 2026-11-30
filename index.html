@@ -1998,6 +1998,15 @@ async function kampf(){
 }
 (async()=>{ for(let i=0;i<50 && (W()<120||H()<200);i++) await new Promise(r=>setTimeout(r,100));
   updateSize(); x=-size*1.6; y=groundY();
+  // Sicherheitsnetz: am selben Tag nur einmal die ganze Szene
+  let schonDa=false; const heuteStr=new Date().toDateString();
+  try{ schonDa = !location.hash && localStorage.getItem('sonneGesehen')===heuteStr; if(!location.hash) localStorage.setItem('sonneGesehen',heuteStr); }catch(e){}
+  if(schonDa){
+    bea.style.display='none';
+    await hop(mitte(),H()*.1,600);
+    say('Wir waren heute schon da 😉<br>Bis morgen 💛',0); await sleep(2600);
+    bubble.classList.remove('show'); untergehen(); return;
+  }
   if(!location.hash && new Date() < new Date(2026,11,1)){
     // Vor dem 1. Dezember: nur Sonni, ganz verschlafen. Mini Bea bleibt geheim 🤫
     bea.style.display='none'; zs('o-schlaf');
