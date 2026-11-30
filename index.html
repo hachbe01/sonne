@@ -1344,7 +1344,11 @@ function kraftdorf(B1,B2,nacht){
   // Warme Lichterkette über die Häuser
   punkte.sort((a,b)=>a[0]-b[0]);
   add('path',{d:'M'+punkte.map(p=>p.join(' ')).join(' L'),stroke:'#a38a5a','stroke-width':.8,fill:'none'});
-  punkte.forEach(([px,py],k)=>{ add('circle',{cx:px,cy:py,r:4,fill:'#ffe9a8',opacity:.3,class:'birne',style:`animation-delay:${-k*.35}s`}); add('circle',{cx:px,cy:py,r:1.5,fill:'#fff6d0'}); });
+  punkte.forEach(([px,py],k)=>{ add('circle',{cx:px,cy:py,r:7,fill:'#ffd76a',opacity:.28,class:'birne',style:`animation-delay:${-k*.35}s`}); add('circle',{cx:px,cy:py,r:3.6,fill:'#ffe9a8',opacity:.6}); add('circle',{cx:px,cy:py,r:1.9,fill:'#fffbe8'}); });
+  // zweite, tiefer hängende Lichterkette
+  const p2=punkte.map(([px,py])=>[px,py+16]).filter((_,i)=>i%2===0);
+  add('path',{d:'M'+p2.map(q=>q.join(' ')).join(' L'),stroke:'#a38a5a','stroke-width':.7,fill:'none'});
+  p2.forEach(([px,py],k)=>{ add('circle',{cx:px,cy:py,r:5.5,fill:'#ffd76a',opacity:.25,class:'birne',style:`animation-delay:${-k*.5}s`}); add('circle',{cx:px,cy:py,r:1.8,fill:'#fffbe8'}); });
   // Große rote Schleife oben auf dem mittleren Haus
   const sx=142, sy=hillY(142,...B1)+16-124;
   add('path',{d:`M${sx} ${sy} q-12 -8 -14 2 q2 8 14 -2 q12 -8 14 2 q-2 8 -14 -2 M${sx} ${sy} l-6 12 M${sx} ${sy} l6 12`,fill:'#d8434a',stroke:'#b8323a','stroke-width':1.2});
@@ -1417,12 +1421,13 @@ if(saison==='winter' && !(SZ && SZ.ort!=='draussen' && SZ.ort!=='nacht')){
   add('ellipse',{cx:F[0],cy:F[1],rx:F[2],ry:F[3],fill:(SZ&&SZ.ort==='nacht')?'#c9d3ee':'#f7fbff'});
   if(hat('see')) see();
   // Vordergrund: unterhalb der Füße, damit niemand "im Baum" steht
-  tanne(80,230,1.05,deko);
-  tanne(322,224,.9,false);
-  tanne(344,236,.7,false);
+  tanne(98,240,1.5,true);
+  tanne(300,240,1.4,true);
+  tanne(136,246,.8,true);
+  tanne(266,246,.75,true);
   // Schneemann
   if(!(SZ&&SZ.ohneSchneemann)){
-  const sx=258, sy=216;
+  const sx=200, sy=222;
   add('ellipse',{cx:sx,cy:sy,rx:15,ry:13,fill:'#fff',stroke:'#dfe9f5','stroke-width':1.5});
   add('circle',{cx:sx,cy:sy-21,r:10,fill:'#fff',stroke:'#dfe9f5','stroke-width':1.5});
   add('path',{d:`M${sx} ${sy-21} l9 2 -9 2z`,fill:'#ff8a3c'});
@@ -1698,7 +1703,8 @@ const drinnen = SZ && (SZ.ort==='drinnen'||SZ.ort==='buehne');
 if(SZ && SZ.himmel==='morgenrot') document.body.style.background='linear-gradient(180deg,#ffa98a 0%,#ffcfae 40%,#fde9dc 75%,#f3f6fb 100%)';
 const sturm=hat('sturm');
 if(sturm) document.body.style.background='linear-gradient(180deg,#9fb3c8 0%,#c9d6e3 60%,#e9eff5 100%)';
-for(let i=0;i<(drinnen?0:sturm?140:saison==='winter'?36:T.particles.length?12:0);i++){
+const viel=hat('kraftdorf')||(SZ&&SZ.ort==='draussen');
+for(let i=0;i<(drinnen?0:sturm?140:saison==='winter'?(viel?85:36):T.particles.length?12:0);i++){
   const p=document.createElement('div');p.className='particle';p.textContent=pick(T.particles);
   if(T.pcolor)p.style.color=T.pcolor;
   p.style.left=rnd(0,100)+'%';p.style.fontSize=rnd(T.psize[0],T.psize[1])+'px';
