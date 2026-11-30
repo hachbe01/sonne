@@ -697,7 +697,7 @@ async function szeneEnde(){
 
 /* ----------------------- Die 24 Abenteuer ----------------------- */
 const SZENEN = {
- 1:{ort:'draussen', kulisse:['kraftdorf'], ohneSchneemann:true, himmel:'morgenrot', sonne:['weihnachtsmuetze'], async lauf(){
+ 1:{ort:'draussen', kulisse:['kraftdorf'], ohneSchneemann:true, sonne:['weihnachtsmuetze'], async lauf(){
     x=W()+20; place(); bea.style.opacity='0';
     await hop((W()+R())/2,H()*.14,380); await hop(R(),H()*.14,380);
     beaX=-beaW-30; beaY=bodenBea(); setBea(); bea.style.opacity='1';
@@ -813,7 +813,7 @@ const SZENEN = {
     funken(sunMx()-size*.2,groundY()-10,5,['💨'],1); await propTo(kr,-40,groundY()-size*.3,600,size*.2,360);
     await szeneEnde();
  }},
- 6:{ort:'draussen', kulisse:['dorf'], himmel:'morgenrot', bea:'hut', sonne:['weihnachtsmuetze'], async lauf(){
+ 6:{ort:'draussen', kulisse:['dorf'], bea:'hut', sonne:['weihnachtsmuetze'], async lauf(){
     const sf=Prop('sf','nikostiefel',size*.62,size*.62,M(),groundY()+2,3);
     const sk=Prop('sk','schokomann',size*.32,size*.42,M(),groundY()-size*.2,2); sk.o=0; setP(sk);
     await reinBeide();
@@ -1261,7 +1261,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- Jahreszeiten-Kulisse ---------- */
 const THEMES={
-  winter:{sky:'linear-gradient(180deg,#a9cdee 0%,#d8e8f7 60%,#f2f7fc 100%)', particles:['❄','•','❄'], pcolor:'#fff', psize:[8,18]},
+  winter:{sky:'linear-gradient(180deg,#aebccd 0%,#c9d4e0 45%,#e2e8ef 80%,#eef2f6 100%)', particles:['❄','•','❄'], pcolor:'#fff', psize:[8,18]},
   fruehling:{sky:'linear-gradient(180deg,#8fd3ff 0%,#c6ecff 60%,#f1fbff 100%)', particles:['🌸','🦋','🌸'], psize:[14,22]},
   sommer:{sky:'linear-gradient(180deg,#4fc3ff 0%,#a8e3ff 55%,#fff1c9 100%)', particles:[], psize:[14,20]},
   herbst:{sky:'linear-gradient(180deg,#ffbf86 0%,#ffd9b3 55%,#fff0de 100%)', particles:['🍂','🍁','🍂'], psize:[16,24]}
