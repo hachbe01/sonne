@@ -778,9 +778,17 @@ const SZENEN = {
     await B('Zufällig hab ich da was 🚿');
     await S('Ohhh ist das für mich? 🥹');
     await B('Nee, für Salmi 😇');
-    await S('Boah, hier ist echt alles für Salmi 😤');
-    weg(dg,300);
-    await szeneEnde();
+    await S('Oh manno … und mit was dusch ich dann? 🥺');
+    await B('Komm her, wir gehen nach Hause, da hab ich tolles Duschgel für dich!! 🫧');
+    funken(sunMx(),y-size*1.05,5,['🥹','💛'],.8);
+    await S('JAAA 🥹');
+    still(); weg(dg,300); LEB_AUS=true;
+    // zusammen nach Hause hüpfen
+    beaWinkt(4000);
+    await beaTo(R()-beaW*.9,H()*.08,600);
+    for(let i=0;i<4;i++){ await Promise.all([ hop(x+size*.55,H()*.08,420), beaTo(beaX+size*.55,H()*.08,420) ]); }
+    LEB_AUS=false; SZ_AKTIV=false; untergegangen=true;
+    document.getElementById('bye').classList.add('show');
  }},
  5:{ort:'drinnen', raum:'wohnzimmer', bea:'hut', sonne:[], async lauf(){
     const ti=Prop('ti','tisch',size*1.05,size*.52,M(),groundY()+2,2);
