@@ -791,6 +791,15 @@ const SZENEN = {
     still(); for(let i=0;i<5;i++){ funken(sunMx(),groundY()-size*.5,3,['💨','💧'],.8); hf.s=1-i*.15; setP(hf); await sleep(220); }
     await weg(hf,250); actor.style.opacity='1'; funken(sunMx(),y-size*.5,10,['💧','✨']);
     await hop(R(),H()*.15,450);
+    for(let i=0;i<3;i++){ funken(sunMx(),y-size*.4,2,['💧','❄️'],.6); await sleep(200); }
+    await S('Ich bin klatschnass 🥶 ich brauch dringend eine Dusche');
+    const dg=Prop('dg','duschgel',size*.26,size*.55,beaMx()+beaW*.55,beaY-beaH*.2,6); await pop(dg);
+    funken(dg.x,dg.y-size*.55,6,['✨','🫧']);
+    await B('Zufällig hab ich da was 🚿');
+    await S('Ohhh ist das für mich? 🥹');
+    await B('Nee, für Salmi 😇');
+    await S('Boah, hier ist echt alles für Salmi 😤');
+    weg(dg,300);
     await szeneEnde();
  }},
  5:{ort:'drinnen', raum:'wohnzimmer', bea:'hut', sonne:[], async lauf(){
